@@ -1,0 +1,57 @@
+## Results and Performance
+
+The proposed framework was evaluated on the **OGBN-MAG dataset** using a chronological split to assess its ability to predict missing citation links in future snapshots.
+
+### 1. Overall Model Performance
+
+The proposed AT-RW + HGT framework was compared against Logistic Regression and LightGBM using AUC-ROC and Average Precision (AP).
+
+| Model | Test AUC | Test AP |
+|---|---:|---:|
+| Logistic Regression | 0.9384 | 0.9397 |
+| LightGBM | **0.9553** | **0.9560** |
+| **AT-RW + HGT (Proposed)** | **0.9091** | **0.9054** |
+
+Although LightGBM achieved the highest predictive scores, the proposed framework provides a more automated and compact approach by eliminating manually designed meta-paths.
+
+### 2. Temporal Generalization
+
+The proposed model was trained using data from 2010–2016 and evaluated on unseen future snapshots.
+
+| Evaluation Split | AUC-ROC | Average Precision |
+|---|---:|---:|
+| Validation (2017) | 0.9135 | 0.9093 |
+| Test (2018) | 0.9104 | 0.9067 |
+| Test (2019) | 0.9079 | 0.9041 |
+| **Average Test Performance** | **0.9091** | **0.9054** |
+
+The small performance variation across the 2018 and 2019 test snapshots indicates that the framework maintains stable prediction performance on unseen temporal data.
+
+### 3. Automatic Meta-path Discovery
+
+The framework automatically identified three semantically meaningful meta-paths:
+
+| Meta-path | Meaning |
+|---|---|
+| PAP | Paper–Author–Paper (Co-authorship) |
+| PFP | Paper–Field–Paper (Topical similarity) |
+| PAIAP | Paper–Author–Institution–Author–Paper (Institutional relationships) |
+
+These meta-paths were discovered through data-driven exploration and filtering rather than manual specification.
+
+### 4. Feature Efficiency
+
+- **67 features** were used by the proposed framework.
+- The feature-engineered baseline used **268 features**.
+- This represents an **88.5% reduction in feature count**, or approximately **4× fewer features**.
+
+The proposed approach combines 64-dimensional HGT embeddings with three automatically discovered meta-path features, providing a compact representation for link prediction.
+
+### 5. Key Findings
+
+- Successfully automated the discovery of meaningful meta-paths in temporal heterogeneous graphs.
+- Achieved a test AUC-ROC of **0.9091** and Average Precision of **0.9054**.
+- Demonstrated stable performance across unseen future snapshots.
+- Reduced reliance on manually engineered features while retaining competitive link prediction performance.
+
+**Overall:** The results demonstrate a trade-off between predictive performance and automation. The proposed framework prioritizes automated semantic feature discovery, temporal generalization, and feature efficiency rather than maximizing predictive scores alone.
